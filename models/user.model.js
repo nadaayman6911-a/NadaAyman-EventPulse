@@ -4,32 +4,34 @@ const userSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      required: true,
-      trim: true
+      required: [true, "Name is required"],
+      trim: true,
+      minlength: [2, "Name must be at least 2 characters"],
     },
 
     email: {
       type: String,
-      required: true,
+      required: [true, "Email is required"],
       unique: true,
       lowercase: true,
-      trim: true
+      trim: true,
     },
 
     password: {
       type: String,
-      required: true,
-      select: false
+      required: [true, "Password is required"],
+      minlength: [6, "Password must be at least 6 characters"],
+      select: false,
     },
 
     role: {
       type: String,
-      enum: ["attendee", "admin"],
-      default: "attendee"
-    }
+      enum: ["admin", "attendee"],
+      default: "attendee",
+    },
   },
   {
-    timestamps: true
+    timestamps: true,
   }
 );
 

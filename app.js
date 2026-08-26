@@ -3,18 +3,53 @@ require("dotenv").config();
 const express = require("express");
 const morgan = require("morgan");
 
+const errorHandler = require("./middleware/errorHandler");
+
+const authRoutes = require("./routes/authRoutes");
+const requireAuth = require("./middleware/requireAuth");
+const requireRole = require("./middleware/requireRole");
+
 const app = express();
-
-app.use(express.json());
-
-app.use(express.urlencoded({ extended: true }));
 
 app.use(morgan("dev"));
 
+app.use(express.json());
+
+app.use("/api/auth", authRoutes);
+
 app.get("/", (req, res) => {
   res.status(200).json({
-    message: "Welcome to EventPulse API"
+    message: "Welcome to EventPulse API",
   });
 });
+
+app.get("/api/auth/me", requireAuth, (req, res) => {
+  res.status(200).json({
+    status: "success",
+    user: req.user,
+  });
+});
+
+app.get(
+  "/api/auth/admin-test",
+  requireAuth,
+  requireRole("admin"),
+  (req, res) => {
+    res.status(200).json({
+      status: "success",
+      message: "Admin access granted",
+      user: req.user,
+    });
+  }
+);
+
+app.use((req, res, next) => {
+  res.status(404).json({
+    status: "fail",
+    message: "Route not found",
+  });
+});
+
+app.use(errorHandler);
 
 module.exports = app;

@@ -5,7 +5,7 @@ const connectDB = require("./config/db");
 
 const PORT = process.env.PORT || 3000;
 
-const startServer = async () => {
+async function start() {
   try {
     await connectDB();
 
@@ -13,9 +13,9 @@ const startServer = async () => {
       console.log(`Server running on port ${PORT}`);
     });
   } catch (error) {
-    console.error("Server failed to start:", error.message);
+    console.error("Failed to start server:", error.message);
     process.exit(1);
   }
-};
+}
 
-startServer();
+start();
