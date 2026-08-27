@@ -2,7 +2,11 @@ require("dotenv").config();
 
 const express = require("express");
 const morgan = require("morgan");
+const mongoose = require("mongoose");
+const swaggerUi = require("swagger-ui-express");
 
+const swaggerSpec = require("./config/swagger");
+const connectDB = require("./config/db");
 const errorHandler = require("./middleware/errorHandler");
 
 const authRoutes = require("./routes/authRoutes");
@@ -15,9 +19,17 @@ const requireRole = require("./middleware/requireRole");
 
 const app = express();
 
+// Ensure a DB connection exists even when app.js is invoked directly
+// (e.g. on Vercel's serverless platform, which does not run server.js).
+if (mongoose.connection.readyState === 0) {
+  connectDB();
+}
+
 app.use(morgan("dev"));
 
 app.use(express.json());
+
+app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.use("/api/auth", authRoutes);
 
@@ -30,6 +42,17 @@ app.use("/api/announcements", announcementsRoutes);
 app.get("/", (req, res) => {
   res.status(200).json({
     message: "Welcome to EventPulse API",
+  });
+});
+
+app.get("/health", (req, res) => {
+  const dbStates = ["disconnected", "connected", "connecting", "disconnecting"];
+
+  res.status(200).json({
+    status: "ok",
+    environment: process.env.NODE_ENV || "development",
+    uptime: process.uptime(),
+    database: dbStates[mongoose.connection.readyState] || "unknown",
   });
 });
 
