@@ -61,3 +61,5 @@ npm test
 
 - Email: `admin@eventpulse.com`
 - Password: `Admin12345`
+---
+Release v1.0.0
