@@ -6,6 +6,10 @@ const morgan = require("morgan");
 const errorHandler = require("./middleware/errorHandler");
 
 const authRoutes = require("./routes/authRoutes");
+const eventsRoutes = require("./routes/eventsRoutes");
+const registrationsRoutes = require("./routes/registrationsRoutes");
+const announcementsRoutes = require("./routes/announcementsRoutes");
+
 const requireAuth = require("./middleware/requireAuth");
 const requireRole = require("./middleware/requireRole");
 
@@ -16,6 +20,12 @@ app.use(morgan("dev"));
 app.use(express.json());
 
 app.use("/api/auth", authRoutes);
+
+app.use("/api/events", eventsRoutes);
+
+app.use("/api/registrations", registrationsRoutes);
+
+app.use("/api/announcements", announcementsRoutes);
 
 app.get("/", (req, res) => {
   res.status(200).json({

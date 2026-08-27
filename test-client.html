@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Socket Test Client</title>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+</head>
+<body>
+  <h2>EventPulse Socket Test</h2>
+  <input id="eventId" placeholder="Paste event ID here" style="width:300px" />
+  <button onclick="join()">Join Event Room</button>
+  <ul id="log"></ul>
+
+  <script>
+    const socket = io("http://localhost:3000");
+
+    socket.on("connect", () => {
+      log("Connected: " + socket.id);
+    });
+
+    socket.on("disconnect", () => {
+      log("Disconnected");
+    });
+
+    socket.on("announcement", (msg) => {
+      log("ANNOUNCEMENT: " + msg.text + " (from " + (msg.sender.name || msg.sender) + ")");
+    });
+
+    function join() {
+      const eventId = document.getElementById("eventId").value;
+      socket.emit("join-event", eventId);
+      log("Joined room: " + eventId);
+    }
+
+    function log(msg) {
+      const li = document.createElement("li");
+      li.textContent = msg;
+      document.getElementById("log").appendChild(li);
+    }
+  </script>
+</body>
+</html>
