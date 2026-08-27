@@ -53,7 +53,7 @@ npm test
 
 ## Live Deployment
 
-`https://YOUR-VERCEL-URL.vercel.app`
+`https://nada-ayman-event-pulse.vercel.app`
 
 > Note: Socket.io real-time features require a persistent server connection and are not supported on Vercel's serverless platform. All REST endpoints function normally on the live deployment.
 
